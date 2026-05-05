@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SR Poster Design</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0a0a0a;color:white;}
+
+/* LOADER */
+#loader{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+}
+
+.logo-text{
+    width:100%;
+    text-align:center;
+    font-size:2.8rem;
+    font-weight:900;
+    letter-spacing:4px;
+    background:linear-gradient(90deg,#ff0000,#ff7300,#ff0000);
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shine 3s linear infinite;
+}
+
+@keyframes shine{
+    0%{background-position:0%}
+    100%{background-position:200%}
+}
+
+/* MAIN */
+.main{display:none;padding:20px;}
+
+.title{
+    text-align:center;
+    font-size:2rem;
+    font-weight:900;
+    margin-bottom:20px;
+    color:#ff2e2e;
+    text-shadow:0 0 10px #ff2e2e;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+}
+
+.card{
+    border-radius:15px;
+    overflow:hidden;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    cursor:pointer;
+}
+
+.card img{width:100%;}
+
+/* MODAL */
+#modal{
+    display:none;
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:rgba(0,0,0,0.95);
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+}
+
+#modal img{
+    max-width:90%;
+    max-height:80%;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.nav{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:30px;
+    cursor:pointer;
+    padding:10px;
+}
+
+.prev{left:10px;}
+.next{right:10px;}
+
+.contact{
+    text-align:center;
+    margin-top:30px;
+}
+.contact a{
+    display:block;
+    margin:10px;
+    color:#00ffd5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="logo-text">SR POSTER DESIGN</div>
+</div>
+
+<div class="main" id="mainContent">
+
+<div class="title">OUR WORKS</div>
+
+<div class="grid">
+
+<!-- 🔥 20 POSTERS -->
+<div class="card"><img src="poster1.jpg" onclick="openModal(0)"></div>
+<div class="card"><img src="poster2.jpg" onclick="openModal(1)"></div>
+<div class="card"><img src="poster3.jpg" onclick="openModal(2)"></div>
+<div class="card"><img src="poster4.jpg" onclick="openModal(3)"></div>
+<div class="card"><img src="poster5.jpg" onclick="openModal(4)"></div>
+<div class="card"><img src="poster6.jpg" onclick="openModal(5)"></div>
+<div class="card"><img src="poster7.jpg" onclick="openModal(6)"></div>
+<div class="card"><img src="poster8.jpg" onclick="openModal(7)"></div>
+<div class="card"><img src="poster9.jpg" onclick="openModal(8)"></div>
+<div class="card"><img src="poster10.jpg" onclick="openModal(9)"></div>
+<div class="card"><img src="poster11.jpg" onclick="openModal(10)"></div>
+<div class="card"><img src="poster12.jpg" onclick="openModal(11)"></div>
+<div class="card"><img src="poster13.jpg" onclick="openModal(12)"></div>
+<div class="card"><img src="poster14.jpg" onclick="openModal(13)"></div>
+<div class="card"><img src="poster15.jpg" onclick="openModal(14)"></div>
+<div class="card"><img src="poster16.jpg" onclick="openModal(15)"></div>
+<div class="card"><img src="poster17.jpg" onclick="openModal(16)"></div>
+<div class="card"><img src="poster18.jpg" onclick="openModal(17)"></div>
+<div class="card"><img src="poster19.jpg" onclick="openModal(18)"></div>
+<div class="card"><img src="poster20.jpg" onclick="openModal(19)"></div>
+
+</div>
+
+<div class="contact">
+<h2>CONTACT</h2>
+<a href="tel:+918593802877">📞 +91 8593802877</a>
+<a href="https://instagram.com/sr_poster_design" target="_blank">📸 @sr_poster_design</a>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+<span class="close" onclick="closeModal()">&times;</span>
+<span class="nav prev" onclick="prev()">❮</span>
+<img id="modalImg">
+<span class="nav next" onclick="next()">❯</span>
+</div>
+
+<script>
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+document.getElementById("mainContent").style.display="block";
+},2500);
+
+/* IMAGE ARRAY */
+let images=[
+"poster1.jpg","poster2.jpg","poster3.jpg","poster4.jpg","poster5.jpg",
+"poster6.jpg","poster7.jpg","poster8.jpg","poster9.jpg","poster10.jpg",
+"poster11.jpg","poster12.jpg","poster13.jpg","poster14.jpg","poster15.jpg",
+"poster16.jpg","poster17.jpg","poster18.jpg","poster19.jpg","poster20.jpg"
+];
+
+let index=0;
+
+function openModal(i){
+    index=i;
+    document.getElementById("modal").style.display="flex";
+    showImage();
+}
+
+function showImage(){
+    document.getElementById("modalImg").src=images[index];
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+function next(){
+    index=(index+1)%images.length;
+    showImage();
+}
+
+function prev(){
+    index=(index-1+images.length)%images.length;
+    showImage();
+}
+
+/* SWIPE */
+let startX=0;
+
+document.getElementById("modal").addEventListener("touchstart",e=>{
+    startX=e.touches[0].clientX;
+});
+
+document.getElementById("modal").addEventListener("touchend",e=>{
+    let endX=e.changedTouches[0].clientX;
+
+    if(startX-endX>50){ next(); }
+    if(endX-startX>50){ prev(); }
+});
+</script>
+
+</body>
+</html>
